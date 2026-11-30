@@ -20,7 +20,9 @@ import tkinter as tk
 from tkinter import messagebox
 from tkinter import ttk
 
-urls=["https://raw.githubusercontent.com/CriMenghini/ADM/master/2019/Homework_3/data/movies1.html"]
+urls=["https://raw.githubusercontent.com/CriMenghini/ADM/master/2019/Homework_3/data/movies1.html",
+     "https://raw.githubusercontent.com/CriMenghini/ADM/master/2019/Homework_3/data/movies2.html",
+     "https://raw.githubusercontent.com/CriMenghini/ADM/master/2019/Homework_3/data/movies3.html"]
 list_links=[] #list of movies links
 headers = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
@@ -34,7 +36,7 @@ for i in urls:
     list_links.append(j.text)
 print(list_links[0])
 a=random.randint(1,5) #generate random argument for time sleep
-for k in range(0,10):
+for k in range(0,100):
   page=get(list_links[k],headers=headers)
   time.sleep(a) #to avoid bing blocked by wikipedia
   html=page.content
@@ -51,7 +53,7 @@ for k in range(0,10):
 dicts_list = [] #save dict1s in list
 csv_list = [] #save tsv files content
 test1=[] ################
-for i in range(0,10):
+for i in range(0,100):
     dict1 = {} #dictionary of each movie info
     f = codecs.open("/home/sorayya/PycharmProjects/pythonProject3/mab/article_" + str(i) + ".html", 'r', 'utf-8')
     m = f.read()
@@ -156,7 +158,7 @@ list_from_l3 = [] #list of dictionary that keys are words, and values are number
 l1_list = [] #list of l1
 rep_w_list = [] #list of repition if all words
 list_l4 = [] #list of words without repition
-for i in range(0,10):
+for i in range(0,100):
     file = open("/home/sorayya/PycharmProjects/pythonProject3/mab/names" + str(i) + ".tsv", 'r')
     read_file = file.read()
     token_words = word_tokenize(read_file) #split the sentences and save in a list
